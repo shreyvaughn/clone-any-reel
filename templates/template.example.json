@@ -1,0 +1,26 @@
+{
+  "name": "example-panel-explainer",
+  "source_reels": ["ref-1.mp4"],
+  "canvas": {"width": 1080, "height": 1920, "fps": 30},
+  "framing": {"face_center_x_pct": 50, "face_center_y_pct": 36, "face_height_pct": 30, "max_upscale": 3.2},
+  "hook": {"first_cut_s": 3.3, "punch_first_shot": false, "text_y_pct": 20, "text_size_pct": 3.6, "text_duration_s": 3.0},
+  "pacing": {"cuts_per_10s": 2.9, "median_shot_s": 3.0, "p90_shot_s": 4.6, "pause_cap_s": 0.22},
+  "captions": {
+    "enabled": true, "words_per_line": 2, "case": "lower",
+    "font_family_guess": "geometric grotesk, heavy weight", "closest_google_font": "Inter Tight ExtraBold",
+    "font_style": "sans-bold", "font_file": null,
+    "size_pct_of_frame_height": 3.8, "y_center_pct": 60,
+    "color": "#FFFFFF", "highlight_color": "#0A84FF", "highlight_rule": "current_word", "highlight_style": "pill",
+    "stroke_color": "#000000", "stroke_pct_of_cap_height": 14, "shadow": true,
+    "entry_animation": "slide_up", "max_width_pct": 86
+  },
+  "zooms": {"type": "jump", "punch_scale": 1.12, "duration_s": 0.25, "per_10s": 0, "alternate_on_cuts": true},
+  "broll": {"share_of_runtime": 0.9, "median_slot_s": 3.5, "layout": "panel on top, caption under it, small head at the bottom, or a full graphic panel", "placement": "alternate every 3 to 5 s, head full frame only at the end", "notes": "Panels pop in with a small scale and unblur."},
+  "transitions": {"type": "hard_cut"},
+  "sfx": {"hits_per_10s": 0, "on": "cuts", "level_db_vs_voice": -12},
+  "music": {"present": false, "level_db_vs_voice": null},
+  "grade": {"apply": false, "mean_luma": null, "saturation": null, "warmth": null},
+  "loudness": {"lufs": -14, "true_peak_db": -1.5},
+  "cta": {"text_y_pct": 70, "text_size_pct": 4.5, "duration_s": 2.6},
+  "consistency": {"captions.y_center_pct": "consistent", "zooms.punch_scale": "one-off"}
+}

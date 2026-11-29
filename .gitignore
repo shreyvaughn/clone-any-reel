@@ -1,0 +1,25 @@
+# media and outputs
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+*.wav
+*.mp3
+*.m4a
+out/
+outputs/
+work/
+decode/
+draft*/
+compare/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+# local
+.DS_Store
+.env
