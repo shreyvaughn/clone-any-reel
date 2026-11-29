@@ -27,12 +27,21 @@ Ask the user for:
   One Reel works. Several let you tell style from one-offs.
 - Their own raw recording, a talking head, any length.
 
-Check that ffmpeg is installed (`ffmpeg -version`) and run `pip install -r $SK/requirements.txt` if the imports fail.
+Check that ffmpeg is installed (`ffmpeg -version`).
+The scripts run from their own Python 3.10 to 3.12 environment, because a speech package does not build on newer Python yet.
+If `$SK/.venv` is missing, create it once:
+
+```bash
+python3.12 -m venv $SK/.venv   # or python3.11 / python3.10
+$SK/.venv/bin/pip install -r $SK/requirements.txt
+```
+
+Then use `PY=$SK/.venv/bin/python` for every script below.
 
 ### 2. Decode every reference
 
 ```bash
-python3 $SK/scripts/decode.py ref-1.mp4 --out clone-work/ref-1
+$PY $SK/scripts/decode.py ref-1.mp4 --out clone-work/ref-1
 ```
 
 First run downloads a small speech model. If no whisper engine is installed, the script says so and skips word timing.
@@ -69,13 +78,13 @@ Average numbers over the consistent references. Use the median for shot lengths.
 Find the user's face in the raw frame. If OpenCV is installed, apply.py finds it. If not, or if it looks wrong:
 
 ```bash
-python3 $SK/scripts/apply.py raw.mp4 --probe --out clone-work/probe
+$PY $SK/scripts/apply.py raw.mp4 --probe --out clone-work/probe
 ```
 
 Read `raw-grid.jpg`, then pass `--face X,Y,H` (centre x, centre y, face height, all in percent of the raw frame).
 
 ```bash
-python3 $SK/scripts/apply.py raw.mp4 --template clone-work/template.json --out clone-work/draft.mp4 \
+$PY $SK/scripts/apply.py raw.mp4 --template clone-work/template.json --out clone-work/draft.mp4 \
   [--sfx-dir ~/my-sfx] [--font ~/fonts/Closest.ttf] [--hook-text "..."] [--cta-text "..."]
 ```
 
@@ -85,7 +94,7 @@ Read `clone-work/EDIT-PLAN.md`.
 ### 5. Score and fix (max 3 loops)
 
 ```bash
-python3 $SK/scripts/compare.py --reference clone-work/ref-1/decode.json --draft clone-work/draft.mp4
+$PY $SK/scripts/compare.py --reference clone-work/ref-1/decode.json --draft clone-work/draft.mp4
 ```
 
 Add `--reference` once per reference. Add `--skip luma,saturation,warmth` when the reference frames are mostly graphics, because the grade comparison is then meaningless.

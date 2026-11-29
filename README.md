@@ -26,11 +26,14 @@ Claude reads the contact sheets and frames with its own vision. No outside AI se
 cp -r clone-any-reel ~/.claude/skills/clone-any-reel
 ```
 
-3. Install the Python packages (Python 3.9 to 3.12):
+3. Install the Python packages in their own environment. Use Python 3.10 to 3.12; the speech package does not build on newer Python yet.
 
 ```bash
-pip install -r ~/.claude/skills/clone-any-reel/requirements.txt
+python3.12 -m venv ~/.claude/skills/clone-any-reel/.venv
+~/.claude/skills/clone-any-reel/.venv/bin/pip install -r ~/.claude/skills/clone-any-reel/requirements.txt
 ```
+
+No Python 3.12? On a Mac: `brew install python@3.12`.
 
 `faster-whisper` gives word timing. On Apple Silicon you can use `mlx-whisper` instead. The first run downloads a small speech model once.
 `opencv-python-headless` is optional. It finds your face per shot. Without it, pass `--face X,Y,H`.
@@ -47,9 +50,10 @@ Claude will decode each reference, fill the template, make a draft, score it, fi
 ## Run the scripts yourself
 
 ```bash
-python3 scripts/decode.py ref-1.mp4 --out work/ref-1
-python3 scripts/apply.py raw.mp4 --template work/template.json --out work/draft.mp4
-python3 scripts/compare.py --reference work/ref-1/decode.json --draft work/draft.mp4
+PY=~/.claude/skills/clone-any-reel/.venv/bin/python
+$PY scripts/decode.py ref-1.mp4 --out work/ref-1
+$PY scripts/apply.py raw.mp4 --template work/template.json --out work/draft.mp4
+$PY scripts/compare.py --reference work/ref-1/decode.json --draft work/draft.mp4
 ```
 
 Every script has `--help`.
